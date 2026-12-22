@@ -51,7 +51,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 </style>
 <div class="top" id="top">
   <div class="wrap">
-    <div class="plansel"><select id="planSel" aria-label="בחר תוכנית"></select><span class="mute" id="planMeta" style="font-size:13px"></span><b class="brand" dir="ltr">Grit</b><button class="palb" data-act="palette" aria-label="ערכת צבעים" title="ערכת צבעים"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4c0-4.6-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button></div>
+    <div class="plansel"><select id="planSel" aria-label="בחר תוכנית"></select><span class="mute" id="planMeta" style="font-size:13px;white-space:nowrap"></span><b class="brand" dir="ltr">Grit</b><button class="palb" data-act="account" aria-label="חשבון" title="חשבון"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></button><button class="palb" data-act="palette" aria-label="ערכת צבעים" title="ערכת צבעים"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4c0-4.6-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button></div>
     <div class="days" id="days" role="tablist" aria-label="ימי אימון"></div>
   </div>
 </div>
@@ -142,20 +142,27 @@ main{padding:18px 0 170px}
   <div class="lgrid" id="libGrid"></div>
 </section>
 
+<section id="v-team" hidden></section>
+
 <p id="status">טוען…</p>
 </main>
 
 <div class="cta" id="cta" hidden><button class="btn" data-act="finish">סמן אימון כהושלם</button></div>
 
 <style>
-.bnav{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+.bnav{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
 .bnav button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;color:var(--mute)}
 .bnav button[aria-current=true]{color:var(--acc);font-weight:700}
+body[data-role=trainee] .bnav,body[data-role=trainee] .coach-only{display:none!important}
+body[data-role=trainee] .cta{bottom:calc(16px + env(safe-area-inset-bottom))}
+body[data-role=trainee] main{padding-bottom:110px}
+.swp{font-size:11px;color:var(--rest);font-weight:700;margin-inline-start:6px}
 </style>
 <nav class="bnav" aria-label="ניווט">
   <button data-view="train"><svg viewBox="0 0 24 24"><path d="M3 12h3M18 12h3M6 8v8M18 8v8M8.5 6v12M15.5 6v12M8.5 12h7"/></svg>אימון</button>
   <button data-view="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>תוכניות</button>
   <button data-view="lib"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>מאגר</button>
+  <button data-view="team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2.2.3 3.6 1.9 4 4.5"/></svg>מתאמנים</button>
 </nav>
 
 <style>
@@ -191,11 +198,19 @@ main{padding:18px 0 170px}
 .abox{width:min(420px,100%)}
 .authv .dtitle{color:var(--acc)}
 </style>
+<div class="authv" id="wait" hidden>
+  <div class="abox">
+    <h1 class="dtitle" style="font-size:52px;font-weight:900;letter-spacing:-.02em">Grit</h1>
+    <p id="waitMsg">ההרשמה התקבלה! המאמנת צריכה לאשר אותך, ואז התוכנית שלך תופיע כאן.</p>
+    <div class="row"><button class="btn" data-act="recheck">בדיקה חוזרת</button><button class="ghost" data-act="logout">התנתקות</button></div>
+  </div>
+</div>
 <div class="authv" id="auth" hidden>
   <div class="abox">
     <h1 class="dtitle" style="font-size:52px;font-weight:900;letter-spacing:-.02em">Grit</h1><p style="margin:-4px 0 10px;font-weight:700">אימוני כוח</p>
     <p class="mute" id="authMsg">התחבר כדי שהתוכניות והתרגילים יסתנכרנו בין הטלפון למחשב.</p>
     <form id="authForm">
+      <label class="f">שם (רק בהרשמה)<input id="aName" autocomplete="name"></label>
       <label class="f">אימייל<input id="aEmail" type="email" autocomplete="email" required dir="ltr"></label>
       <label class="f">סיסמה (לפחות 6 תווים)<input id="aPass" type="password" autocomplete="current-password" minlength="6" required dir="ltr"></label>
       <div class="row"><button class="btn" type="submit" data-mode="in">התחבר</button><button class="ghost" type="submit" data-mode="up">הרשמה</button></div>
@@ -279,25 +294,28 @@ const tag=(k,sec)=>M[k]?`<span class="tag${sec?' sec':''}" style="background:${M
 const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const mmss=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 
-const S={ex:{},plans:{}};
+const S={ex:{},plans:{},prog:{},team:[],allProg:[]};
 const ui={view:'train',plan:null,day:0,filter:'all',q:'',open:{}};
 let mode='loading';
 
 /* ---------- data shape ---------- */
+function prog(pid){const g=structuredClone((S.prog||{})[pid]||{});g.done=g.done||{};g.log=g.log||[];g.swaps=g.swaps||{};return g}
+function saveProg(pid,g){S.prog[pid]=g;write('prog',pid,g);renderAll()}
 function norm(p){
   p=structuredClone(p);p.days=(p.days||[]).map(d=>{
     if(!d.blocks)d={title:d.name||'',tag:'',sub:'',dur:'',loc:'',blocks:(d.items||[]).map(it=>({name:'',sets:+it.sets||3,scheme:it.reps||'',rest:+it.rest||90,notes:'',items:[{ex:it.ex,reps:''}]}))};
     d.blocks=d.blocks||[];return d});
-  p.done=p.done||{};p.log=p.log||[];return p;
+  p.assignees=p.assignees||[];return p;
 }
 
 /* ---------- storage: local cache + Supabase sync ---------- */
 const CFG=window.APP_CONFIG||{};
 const sb=(CFG.url&&CFG.anonKey&&!/YOUR_/.test(CFG.url+CFG.anonKey)&&window.supabase)?supabase.createClient(CFG.url,CFG.anonKey):null;
-const exCol='ex',planCol='plans',TB={ex:'exercises',plans:'plans'};
-let user=null,queue={},flushing=false;
+const exCol='ex',planCol='plans',TB={ex:'exercises',plans:'plans',prog:'progress'};
+let user=null,me=null,queue={},flushing=false;
+const isCoach=()=>me?.role==='coach';
 const LS={get(k,d={}){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-function persistLocal(){if(!user)return;LS.set('sp.cache.'+user.id,{ex:S.ex,plans:S.plans});LS.set('sp.queue.'+user.id,queue)}
+function persistLocal(){if(!user)return;LS.set('sp.cache.'+user.id,{ex:S.ex,plans:S.plans,prog:S.prog});LS.set('sp.queue.'+user.id,queue)}
 /* every change goes into a queue that survives offline and is sent to Supabase when possible */
 function write(kind,id,body){queue[kind+':'+id]={b:body??null,v:Date.now()+Math.random()};persistLocal();flush()}
 async function flush(){
@@ -305,7 +323,8 @@ async function flush(){
   flushing=true;let err='';
   try{for(const key of Object.keys(queue)){
     const q=queue[key],i=key.indexOf(':'),kind=key.slice(0,i),id=key.slice(i+1),t=sb.from(TB[kind]);
-    const {error}=q.b?await t.upsert({user_id:user.id,id,data:q.b,updated_at:new Date().toISOString()},{onConflict:'user_id,id'})
+    const row={user_id:user.id,id,data:q.b,updated_at:new Date().toISOString()};if(kind==='plans'&&q.b)row.assignees=q.b.assignees||[];
+    const {error}=q.b?await t.upsert(row,{onConflict:'user_id,id'})
                       :await t.delete().eq('user_id',user.id).eq('id',id);
     if(error)throw error;
     if(queue[key]?.v===q.v)delete queue[key];
@@ -315,14 +334,18 @@ async function flush(){
 }
 async function pull(){
   if(!user||!navigator.onLine)return;
-  const [a,b]=await Promise.all([sb.from('exercises').select('id,data'),sb.from('plans').select('id,data')]);
-  if(a.error||b.error)return syncLabel('לא הצלחתי לטעון מהשרת');
-  const ex={},pl={};
-  a.data.forEach(r=>ex[r.id]={...r.data,id:r.id});b.data.forEach(r=>pl[r.id]=norm({...r.data,id:r.id}));
-  for(const key in queue){const i=key.indexOf(':'),k=key.slice(0,i),id=key.slice(i+1),q=queue[key].b,tg=k==='ex'?ex:pl;
-    if(q)tg[id]=k==='ex'?{...q,id}:norm({...q,id});else delete tg[id]}
+  const q=[sb.from('exercises').select('id,data'),sb.from('plans').select('id,data,assignees'),sb.from('progress').select('user_id,id,data')];
+  if(isCoach())q.push(sb.from('profiles').select('*').order('created_at'));
+  const [a,b,c,t]=await Promise.all(q);
+  if(a.error||b.error||c.error||t?.error)return syncLabel('לא הצלחתי לטעון מהשרת');
+  const ex={},pl={},pg={};
+  a.data.forEach(r=>ex[r.id]={...r.data,id:r.id});b.data.forEach(r=>pl[r.id]=norm({...r.data,assignees:r.assignees||[],id:r.id}));
+  c.data.forEach(r=>{if(r.user_id===user.id)pg[r.id]=r.data});
+  for(const key in queue){const i=key.indexOf(':'),k=key.slice(0,i),id=key.slice(i+1),v=queue[key].b,tg=k==='ex'?ex:k==='prog'?pg:pl;
+    if(v)tg[id]=k==='ex'?{...v,id}:k==='prog'?v:norm({...v,id});else delete tg[id]}
   for(const k in timers)if(S.plans[k])pl[k]=S.plans[k];
-  S.ex=ex;S.plans=pl;persistLocal();renderAll(true);syncLabel();
+  S.ex=ex;S.plans=pl;S.prog=pg;S.allProg=c.data;if(t)S.team=t.data;
+  persistLocal();renderAll(true);syncLabel();
 }
 function syncLabel(err){const n=Object.keys(queue).length;
   status(err||(!navigator.onLine?`אין חיבור – ${n} שינויים ימתינו לסנכרון`:n?'מסנכרן…':`מסונכרן · ${user?.email||''}`))}
@@ -333,18 +356,23 @@ function savePlan(p,now){S.plans[p.id]=p;persistLocal();clearTimeout(timers[p.id
 function delPlan(id){clearTimeout(timers[id]);delete timers[id];delete S.plans[id];write(planCol,id,null)}
 function status(t){$('status').textContent=t}
 
-function showAuth(msg){mode='loading';$('auth').hidden=false;if(msg){$('authMsg').textContent=msg;$('authForm').hidden=true}}
+function showAuth(msg){mode='loading';me=null;$('wait').hidden=true;document.body.dataset.role='';$('auth').hidden=false;if(msg){$('authMsg').textContent=msg;$('authForm').hidden=true}}
 async function boot(){
   if(!sb)return showAuth('חסרות הגדרות Supabase. פתח את הקובץ config.js והדבק בו את הכתובת והמפתח של הפרויקט שלך (ראה README).');
   const {data}=await sb.auth.getSession();
   user=data.session?.user||null;user?enter():showAuth();
   sb.auth.onAuthStateChange((ev,s)=>{const u=s?.user||null;if((u?.id||null)!==(user?.id||null)){user=u;u?enter():showAuth()}});
 }
-function enter(){
+async function enter(){
   $('auth').hidden=true;
   const c=LS.get('sp.cache.'+user.id,{ex:{},plans:{}});queue=LS.get('sp.queue.'+user.id,{});
-  S.ex=c.ex||{};S.plans={};for(const k in c.plans||{})S.plans[k]=norm(c.plans[k]);
-  mode='ready';renderAll();flush().then(pull);
+  S.ex=c.ex||{};S.prog=c.prog||{};S.plans={};for(const k in c.plans||{})S.plans[k]=norm(c.plans[k]);
+  me=LS.get('sp.me.'+user.id,null);let err=null;
+  if(navigator.onLine){const r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();err=r.error;if(r.data){me=r.data;LS.set('sp.me.'+user.id,me)}}
+  if(!me){$('waitMsg').textContent=err?'חסרה הגדרת מאמנת/מתאמנים במסד הנתונים. צריך להריץ ב-Supabase את הקובץ supabase-coach.sql (ראה README).':'לא נמצא פרופיל למשתמש הזה. נסו להתנתק ולהתחבר שוב.';$('wait').hidden=false;return}
+  if(!me.approved){$('waitMsg').textContent='ההרשמה התקבלה! המאמנת צריכה לאשר אותך, ואז התוכנית שלך תופיע כאן.';$('wait').hidden=false;return}
+  $('wait').hidden=true;document.body.dataset.role=me.role;
+  mode='ready';setView(isCoach()?ui.view:'train');flush().then(pull);
 }
 addEventListener('online',()=>flush().then(pull));
 addEventListener('offline',()=>syncLabel());
@@ -352,7 +380,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('authForm').addEventListener('submit',async e=>{
   e.preventDefault();const up=e.submitter?.dataset.mode==='up',email=$('aEmail').value.trim(),password=$('aPass').value;
   $('authErr').textContent=up?'נרשם…':'מתחבר…';
-  const {data,error}=up?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+  const {data,error}=up?await sb.auth.signUp({email,password,options:{data:{name:$('aName').value.trim()},emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});
   if(error){$('authErr').textContent=error.message;return}
   $('authErr').textContent=up&&!data.session?'שלחנו לך מייל אישור. אשר אותו ואז חזור לכאן והתחבר.':'';
   if(data.session){$('aPass').value='';user=data.session.user;enter()}
@@ -371,6 +399,9 @@ function importData(text){
   closeSheet();renderAll();toast(`יובאו ${ex.length} תרגילים ו־${pl.length} תוכניות`);
 }
 function accountSheet(){
+  if(!isCoach())return openSheet(`<div class="ph"><h2>${esc(me?.name||'החשבון שלי')}<small>${esc(user?.email)}</small></h2>${X}</div>
+   <p class="mute">התוכניות שלך מגיעות מהמאמנת. מה שאת/ה מסמנ/ת באימון נשמר אצלך ומופיע גם אצלה.</p>
+   <div class="row"><button class="ghost" data-act="palette">ערכת צבעים</button><button class="ghost" data-act="logout">התנתקות</button></div>`);
   openSheet(`<div class="ph"><h2>חשבון וגיבוי<small>${esc(user?.email)}</small></h2>${X}</div>
    <p class="mute">הנתונים נשמרים בחשבון ה־Supabase שלך ומסתנכרנים בין כל המכשירים שמחוברים אליו.</p>
    <div class="row" style="margin-bottom:16px"><button class="btn" data-act="exportF">הורד קובץ גיבוי</button><button class="ghost" data-act="logout">התנתק</button></div>
@@ -395,28 +426,30 @@ function renderAll(fromSnap){
   if(ui.view==='train'&&!(fromSnap&&!$('sheet').hidden&&$('panel').querySelector('form')))renderTrain();
   if(ui.view==='edit'&&!(fromSnap&&$('v-edit').contains(document.activeElement)))renderEdit();
   if(ui.view==='lib')renderLib();
+  if(ui.view==='team')renderTeam();
   if(!$('sheet').hidden&&$('pl'))renderPick();
 }
 function renderDays(){
-  const p=cur();$('days').hidden=ui.view==='lib'||!p;
+  const p=cur();$('days').hidden=ui.view==='lib'||ui.view==='team'||!p;
   $('days').innerHTML=p?p.days.map((d,i)=>`<button role="tab" aria-selected="${i===ui.day}" data-day="${i}">יום ${i+1}${d.tag?`<small>${esc(d.tag)}</small>`:''}</button>`).join(''):'';
 }
 
 function renderTrain(){
   const p=cur(),v=$('v-train');$('cta').hidden=true;
+  if(!p&&!isCoach()){v.innerHTML=`<div class="empty"><h2>עוד אין לך תוכנית</h2><p class="mute">המאמנת תשייך לך תוכנית בקרוב, והיא תופיע כאן.</p></div>`;return}
   if(!p){v.innerHTML=`<div class="empty"><h2>בוא נבנה את התוכנית הראשונה</h2><p class="mute">תוכנית בנויה מימי אימון. כל יום מחולק לבלוקים (A, B, C…), ובכל בלוק יש מספר סטים, סכמת חזרות, מנוחה ותרגילים מהמאגר שלך.</p>
    <div class="row" style="justify-content:center"><button class="btn" data-act="sample">צור תוכנית לדוגמה</button><button class="ghost" data-act="newPlan">תוכנית ריקה</button></div></div>`;return}
   const d=p.days[ui.day];
   if(!d){v.innerHTML=`<div class="empty"><h2>אין ימי אימון</h2><button class="btn" data-view="edit">עבור לעריכה</button></div>`;return}
-  const n=p.log.filter(l=>l.d===ui.day),last=n.at(-1),L=i=>String.fromCharCode(65+i);
+  const g=prog(p.id),n=g.log.filter(l=>l.d===ui.day),last=n.at(-1),L=i=>String.fromCharCode(65+i);
   v.innerHTML=`<p class="eyebrow">יום ${ui.day+1}${d.tag?' · '+esc(d.tag):''}</p><h1 class="dtitle">${esc(d.title||'אימון '+(ui.day+1))}</h1>${d.sub?`<p class="dsub">${esc(d.sub)}</p>`:''}
    <div class="meta">${d.dur?`<span>${I.clock}${esc(d.dur)} דק׳</span>`:''}${d.loc?`<span>${I.pin}${esc(d.loc)}</span>`:''}<span>${n.length?`בוצע ${n.length} פעמים · לאחרונה ${new Date(last.t).toLocaleDateString('he-IL')}`:'עוד לא בוצע'}</span></div>
-   ${d.blocks.map((b,bi)=>{const k=ui.day+'-'+bi,done=!!p.done[k],shut=ui.open[k]===false,nt=lines(b.notes);return`<section class="blk${done?' done':''}">
+   ${d.blocks.map((b,bi)=>{const k=ui.day+'-'+bi,done=!!g.done[k],shut=ui.open[k]===false,nt=lines(b.notes);return`<section class="blk${done?' done':''}">
      <div class="bh"><span class="lt">${L(bi)}</span><div class="bn"><h3>${esc(b.name||'בלוק '+L(bi))}</h3><p>${esc(b.sets)} סטים${b.scheme?' · '+esc(b.scheme):''}</p></div>
       <button class="ck" aria-pressed="${done}" data-act="tick" data-b="${bi}" aria-label="סמן בלוק כבוצע">${I.check}</button>
       <button class="fold" data-act="fold" data-b="${bi}" aria-label="${shut?'פתח':'סגור'}" style="transform:rotate(${shut?0:180}deg)">${I.chev}</button></div>
-     ${shut?'':`<ol class="items">${b.items.map((it,ii)=>{const e=S.ex[it.ex];return`<li class="it">
-       <button class="txt" data-act="show" data-ex="${esc(it.ex)}"><span class="code">${L(bi)}${ii+1}</span><span class="nm"><b>${esc(exName(it.ex))}</b>${e&&(e.nameEn||e.equip)?`<small>${esc(e.nameEn||e.equip)}</small>`:''}</span>${it.reps?`<span class="reps">${esc(it.reps)}</span>`:''}</button>
+     ${shut?'':`<ol class="items">${b.items.map((it,ii)=>{const sid=g.swaps[ui.day+'-'+bi+'-'+ii]||it.ex,e=S.ex[sid];return`<li class="it">
+       <button class="txt" data-act="show" data-ex="${esc(sid)}"><span class="code">${L(bi)}${ii+1}</span><span class="nm"><b>${esc(exName(sid))}${sid!==it.ex?'<span class="swp">הוחלף להיום</span>':''}</b>${e&&(e.nameEn||e.equip)?`<small>${esc(e.nameEn||e.equip)}</small>`:''}</span>${it.reps?`<span class="reps">${esc(it.reps)}</span>`:''}</button>
        <button class="sw" data-act="swap" data-b="${bi}" data-i="${ii}" aria-label="החלף תרגיל">${I.swap}</button></li>`}).join('')}</ol>
       ${nt.length?`<div class="notes"><strong>דגשים</strong><ul>${nt.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
       ${b.rest?`<button class="restb" data-act="timer" data-s="${esc(b.rest)}">${I.timer}מנוחה ${mmss(b.rest)}</button>`:''}`}
@@ -430,7 +463,7 @@ function renderEdit(){
   const head=`<div class="row" style="margin-bottom:10px">${plans.map(q=>`<button class="chip" aria-pressed="${q.id===ui.plan}" data-plan="${esc(q.id)}">${esc(q.name||'ללא שם')}</button>`).join('')}<button class="ghost" data-act="newPlan">+ תוכנית</button>${plans.length?'':'<button class="ghost" data-act="sample">תוכנית לדוגמה</button>'}</div>`;
   if(!p){v.innerHTML=head+'<p class="mute">אין עדיין תוכניות.</p>';return}
   const P=(path,val,lab,type='text',w)=>`<label class="lab"${w?` style="grid-column:span ${w}"`:''}>${lab}<input ${type==='number'?'type="number" inputmode="numeric" min="0"':''} id="i-${path.replace(/\./g,'-')}" data-p="${path}"${type==='number'?' data-num="1"':''} value="${esc(val)}"></label>`;
-  v.innerHTML=head+`<input class="pname" data-p="name" id="i-name" value="${esc(p.name)}" aria-label="שם התוכנית">
+  v.innerHTML=head+`<input class="pname" data-p="name" id="i-name" value="${esc(p.name)}" aria-label="שם התוכנית">${(()=>{const n=(p.assignees||[]).map(id=>(S.team||[]).find(t=>t.id===id)).filter(Boolean).map(t=>t.name||t.email);return `<p class="mute" style="margin:6px 0 0">${n.length?"משויכת ל: "+esc(n.join(", ")):"לא משויכת לאף מתאמן – אפשר לשייך בלשונית מתאמנים"}</p>`})()}
    ${p.days.map((d,di)=>`<div class="ed">
      <div class="row" style="justify-content:space-between"><h3>יום ${di+1}</h3><button class="ghost" data-act="delDay" data-d="${di}">מחק יום</button></div>
      <div class="g2" style="margin-top:8px">${P(`days.${di}.title`,d.title,'כותרת')}${P(`days.${di}.tag`,d.tag,'תווית קצרה ללשונית')}${P(`days.${di}.sub`,d.sub,'תת־כותרת')}${P(`days.${di}.dur`,d.dur,'משך (דק׳)','number')}${P(`days.${di}.loc`,d.loc,'מיקום')}</div>
@@ -449,6 +482,28 @@ function renderEdit(){
     <div class="row"><button class="ghost" data-act="dupPlan">שכפל</button><button class="ghost" data-act="delPlan">מחק תוכנית</button></div></div>
    <div class="ed" id="vol"></div>`;
   renderVol();
+}
+function renderTeam(){
+  const v=$('v-team');if(!v)return;
+  const team=(S.team||[]).filter(t=>t.id!==user?.id),plans=Object.values(S.plans).sort((a,b)=>(a.created||0)-(b.created||0));
+  const pend=team.filter(t=>!t.approved),ok=team.filter(t=>t.approved);
+  const act=uid=>{const log=(S.allProg||[]).filter(r=>r.user_id===uid).flatMap(r=>(r.data?.log||[]).map(l=>({t:l.t,p:r.id})));
+    if(!log.length)return '<p class="mute" style="margin-top:8px">עוד לא סיים/ה אימון</p>';
+    log.sort((a,b)=>b.t-a.t);const wk=log.filter(l=>Date.now()-l.t<7*864e5).length,pn=S.plans[log[0].p]?.name;
+    return `<p class="mute" style="margin-top:8px">${log.length} אימונים · ${wk} השבוע · אחרון ${new Date(log[0].t).toLocaleDateString('he-IL')}${pn?' ('+esc(pn)+')':''}</p>`};
+  const card=t=>`<div class="ed"><div class="row" style="justify-content:space-between;align-items:start"><div><h3>${esc(t.name||t.email)}</h3><small class="mute" dir="ltr">${esc(t.email)}</small></div>
+    ${t.approved?`<button class="ghost" data-act="revoke" data-u="${esc(t.id)}">הסרת גישה</button>`:`<button class="btn" data-act="approve" data-u="${esc(t.id)}">אישור</button>`}</div>
+    ${t.approved?`<p class="mute" style="margin:10px 0 4px">תוכניות משויכות (לחיצה משייכת או מבטלת):</p><div class="row">${plans.map(p=>`<button class="chip" aria-pressed="${(p.assignees||[]).includes(t.id)}" data-assign="${esc(p.id)}" data-u="${esc(t.id)}">${esc(p.name||'ללא שם')}</button>`).join('')||'<span class="mute">אין עדיין תוכניות</span>'}</div>${act(t.id)}`:''}</div>`;
+  v.innerHTML=`<h1 class="dtitle" style="font-size:32px">מתאמנים</h1>
+   <p class="mute">מתאמנים נרשמים בכתובת של האפליקציה ומופיעים כאן לאישור. כל מתאמן רואה רק את התוכניות שמשויכות אליו, ולא יכול לערוך אותן.</p>
+   <div class="row" style="margin:8px 0"><button class="ghost" data-act="copyLink">העתקת קישור הרשמה למתאמנים</button></div>
+   ${pend.length?`<h3 style="margin-top:18px">ממתינים לאישור (${pend.length})</h3>${pend.map(card).join('')}`:''}
+   <h3 style="margin-top:18px">מתאמנים פעילים (${ok.length})</h3>${ok.map(card).join('')||'<p class="mute">עדיין אין מתאמנים מאושרים.</p>'}`;
+}
+async function setApproved(uid,val){
+  const {error}=await sb.from('profiles').update({approved:val}).eq('id',uid);
+  if(error)return toast('לא הצלחתי לעדכן – נסי שוב');
+  const t=(S.team||[]).find(x=>x.id===uid);if(t)t.approved=val;renderTeam();toast(val?'המתאמן/ת אושר/ה':'הגישה הוסרה');
 }
 function renderVol(){
   const p=cur(),v=$('vol');if(!p||!v)return;const t={};
@@ -486,7 +541,7 @@ function showEx(id){
    <div class="row" style="gap:4px;margin-bottom:10px">${tag(e.primary)}${(e.secondary||[]).map(m=>tag(m,1)).join('')}${e.equip?`<span class="tag sec">${esc(e.equip)}</span>`:''}</div>
    <strong>איך מבצעים</strong>${st.length?`<ol class="steps">${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p class="mute">עוד לא נכתבו שלבי ביצוע. אפשר להוסיף אותם בעריכה.</p>'}
    ${e.notes?`<div class="notes"><strong>הערות</strong>${esc(e.notes)}</div>`:''}
-   <div class="row" style="margin-top:16px"><button class="ghost" data-act="editEx" data-ex="${esc(e.id)}">ערוך תרגיל</button></div>`);
+   <div class="row coach-only" style="margin-top:16px"><button class="ghost" data-act="editEx" data-ex="${esc(e.id)}">ערוך תרגיל</button></div>`);
 }
 function exForm(e){
   e=e||{id:'',name:'',nameEn:'',primary:ui.filter!=='all'?ui.filter:'chest',secondary:[],equip:'',steps:'',video:'',notes:''};
@@ -502,9 +557,9 @@ function exForm(e){
    <div class="row" style="justify-content:space-between"><button class="btn" type="submit">שמור</button>${e.id?`<button class="ghost" type="button" data-act="delEx" data-ex="${esc(e.id)}">מחק</button>`:''}</div></form>`);
 }
 let pick={d:0,b:0,i:-1,f:'all',q:''};
-function picker(o){pick={...o,q:''};openSheet(`<div class="ph"><h2>${o.i>=0?'החלף תרגיל':'הוסף תרגיל'}${o.i>=0?'<small>מוצגים תרגילים לאותו שריר</small>':''}</h2>${X}</div>
+function picker(o){pick={...o,q:''};openSheet(`<div class="ph"><h2>${o.i>=0?'החלפה לאימון של היום':'הוסף תרגיל'}${o.i>=0?'<small>מוצגים תרגילים לאותו שריר. התוכנית עצמה לא משתנה.</small>':''}</h2>${X}</div>
   <input id="pq" type="search" placeholder="חיפוש…" aria-label="חיפוש" style="margin-bottom:8px"><div class="chips" id="pf"></div><div id="pl"></div>
-  <button class="ghost" style="margin-top:12px" data-act="newEx">+ תרגיל חדש למאגר</button>`);renderPick()}
+  <button class="ghost coach-only" style="margin-top:12px" data-act="newEx">+ תרגיל חדש למאגר</button>`);renderPick()}
 function renderPick(){
   if(!$('pl'))return;$('pf').innerHTML=filterChips(pick.f,'data-pf');
   const all=Object.values(S.ex),list=sortEx(all.filter(e=>matches(e,pick.f,pick.q.trim())));
@@ -539,8 +594,8 @@ function loadStarter(){const by={};Object.values(S.ex).forEach(e=>by[e.name]=e.i
 function makeSample(){const by=loadStarter();
   newPlan({name:SAMPLE.name,days:SAMPLE.days.map(d=>({...d,blocks:d.blocks.map(b=>({...b,items:b.items.filter(([n])=>by[n]).map(([n,r])=>({ex:by[n],reps:r}))}))}))});
   setView('train');toast('נוצרה תוכנית לדוגמה – ערוך אותה בלשונית "תוכניות"');}
-function setView(v){ui.view=v;for(const b of document.querySelectorAll('.bnav button'))b.setAttribute('aria-current',b.dataset.view===v);
-  $('v-train').hidden=v!=='train';$('v-edit').hidden=v!=='edit';$('v-lib').hidden=v!=='lib';$('cta').hidden=true;$('top').hidden=v==='lib';renderAll();snap();scrollTo(0,0)}
+function setView(v){if(me&&!isCoach())v='train';ui.view=v;for(const b of document.querySelectorAll('.bnav button'))b.setAttribute('aria-current',b.dataset.view===v);
+  $('v-train').hidden=v!=='train';$('v-edit').hidden=v!=='edit';$('v-lib').hidden=v!=='lib';$('v-team').hidden=v!=='team';$('cta').hidden=true;$('top').hidden=v==='lib'||v==='team';renderAll();snap();scrollTo(0,0)}
 
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,a');if(!b||b.tagName==='A')return;
@@ -553,9 +608,10 @@ document.addEventListener('click',ev=>{
   if(d.pal){document.documentElement.dataset.pal=d.pal;try{localStorage.setItem('sp.pal',d.pal)}catch{}document.querySelectorAll('.pal').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pal===d.pal));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--band').trim();return}
   if(d.sec){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return}
   if(d.pick){
-    if(pick.i>=0){const{d:D,b:B,i:Ii}=pick;mut(p=>p.days[D].blocks[B].items[Ii].ex=d.pick);closeSheet();toast('התרגיל הוחלף');}
+    if(pick.i>=0){const g=prog(ui.plan);g.swaps[pick.d+'-'+pick.b+'-'+pick.i]=d.pick;saveProg(ui.plan,g);closeSheet();toast('הוחלף לאימון של היום');}
     else{const{d:D,b:B}=pick;mut(p=>p.days[D].blocks[B].items.push({ex:d.pick,reps:''}));b.style.opacity=.5;b.querySelector('span').textContent+=' ✓'}
     return}
+  if(d.assign){const p=structuredClone(S.plans[d.assign]),a=new Set(p.assignees||[]);a.has(d.u)?a.delete(d.u):a.add(d.u);p.assignees=[...a];savePlan(p,true);renderTeam();return}
   const day=()=>cur().days[ui.day];
   switch(d.act){
    case 'close':return closeSheet();
@@ -564,7 +620,10 @@ document.addEventListener('click',ev=>{
    case 'account':return accountSheet();
    case 'exportF':return exportData();
    case 'importT':return importData($('impText').value);
-   case 'logout':closeSheet();S.ex={};S.plans={};queue={};return sb.auth.signOut();
+   case 'logout':closeSheet();S.ex={};S.plans={};S.prog={};S.team=[];S.allProg=[];queue={};me=null;showAuth();return sb.auth.signOut();
+   case 'recheck':return enter();
+   case 'copyLink':{const u=location.origin+location.pathname;navigator.clipboard.writeText(u).then(()=>toast('הקישור הועתק')).catch(()=>toast(u));return}
+   case 'approve':case 'revoke':return setApproved(d.u,d.act==='approve');
    case 'sample':return makeSample();
    case 'newPlan':newPlan();return setView('edit');
    case 'starter':loadStarter();return renderAll();
@@ -573,22 +632,22 @@ document.addEventListener('click',ev=>{
    case 'editEx':return exForm(S.ex[d.ex]);
    case 'delEx':{const used=Object.values(S.plans).some(p=>p.days.some(x=>x.blocks.some(y=>y.items.some(i=>i.ex===d.ex))));
      if(used&&!d.sure){d.sure=1;b.textContent='התרגיל בשימוש בתוכנית – למחוק בכל זאת?';return}delEx(d.ex);closeSheet();return renderAll()}
-   case 'tick':{const k=ui.day+'-'+bi;return mut(p=>{p.done[k]?delete p.done[k]:p.done[k]=true})}
+   case 'tick':{const k=ui.day+'-'+bi,g=prog(ui.plan);g.done[k]?delete g.done[k]:g.done[k]=true;return saveProg(ui.plan,g)}
    case 'fold':{const k=ui.day+'-'+bi;ui.open[k]=ui.open[k]===false;return renderTrain()}
    case 'timer':return startTimer(+d.s||60);
    case 'tAdd':if(tm){tm.end+=15000;tm.total+=15}return;
    case 'tPause':if(!tm)return;if(tm.paused){tm.end=Date.now()+tm.left*1000;tm.paused=false;b.textContent='השהה'}else{tm.paused=true;b.textContent='המשך'}return;
    case 'swap':{const e=S.ex[day().blocks[bi].items[ii].ex];return picker({d:ui.day,b:bi,i:ii,f:e?e.primary:'all'})}
-   case 'finish':{const D=ui.day;mut(p=>{p.log.push({d:D,t:Date.now()});p.log=p.log.slice(-300);for(const k in p.done)if(k.startsWith(D+'-'))delete p.done[k]});scrollTo(0,0);return toast('כל הכבוד! האימון נרשם')}
+   case 'finish':{const D=ui.day,g=prog(ui.plan);g.log.push({d:D,t:Date.now()});g.log=g.log.slice(-300);for(const k in g.done)if(k.startsWith(D+'-'))delete g.done[k];for(const k in g.swaps)if(k.startsWith(D+'-'))delete g.swaps[k];saveProg(ui.plan,g);scrollTo(0,0);return toast('כל הכבוד! האימון נרשם')}
    case 'addDay':return mut(p=>p.days.push({tag:'',title:'אימון '+String.fromCharCode(65+p.days.length),sub:'',dur:60,loc:'',blocks:[]}));
-   case 'delDay':if(cur().days[di].blocks.length&&!d.sure){d.sure=1;b.textContent='בטוח?';return}return mut(p=>{p.days.splice(di,1);p.done={}});
+   case 'delDay':if(cur().days[di].blocks.length&&!d.sure){d.sure=1;b.textContent='בטוח?';return}return mut(p=>{p.days.splice(di,1)});
    case 'addBlock':return mut(p=>p.days[di].blocks.push({name:'',sets:3,scheme:'',rest:90,notes:'',items:[]}));
-   case 'delBlock':if(cur().days[di].blocks[bi].items.length&&!d.sure){d.sure=1;b.textContent='בטוח?';return}return mut(p=>{p.days[di].blocks.splice(bi,1);p.done={}});
+   case 'delBlock':if(cur().days[di].blocks[bi].items.length&&!d.sure){d.sure=1;b.textContent='בטוח?';return}return mut(p=>{p.days[di].blocks.splice(bi,1)});
    case 'bUp':if(bi>0)mut(p=>{const a=p.days[di].blocks;[a[bi-1],a[bi]]=[a[bi],a[bi-1]]});return;
    case 'iUp':if(ii>0)mut(p=>{const a=p.days[di].blocks[bi].items;[a[ii-1],a[ii]]=[a[ii],a[ii-1]]});return;
    case 'delItem':return mut(p=>p.days[di].blocks[bi].items.splice(ii,1));
    case 'addEx':return picker({d:di,b:bi,i:-1,f:'all'});
-   case 'dupPlan':{const c=structuredClone(cur());c.name+=' (עותק)';c.log=[];c.done={};return newPlan(c)}
+   case 'dupPlan':{const c=structuredClone(cur());c.name+=' (עותק)';c.assignees=[];return newPlan(c)}
    case 'delPlan':if(!d.sure){d.sure=1;b.textContent='בטוח? לחץ שוב';return}delPlan(ui.plan);ui.plan=null;return renderAll();
   }
 });
