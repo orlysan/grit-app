@@ -395,8 +395,13 @@ function exportData(){
 function importData(text){
   let j;try{j=JSON.parse(text)}catch{return toast('הטקסט אינו קובץ גיבוי תקין')}
   const ex=Array.isArray(j.exercises)?j.exercises:[],pl=Array.isArray(j.plans)?j.plans:[];
-  ex.forEach(e=>{if(e&&e.id&&e.name)saveEx({...e})});pl.forEach(p=>{if(p&&p.id)savePlan(norm(p),true)});
-  closeSheet();renderAll();toast(`יובאו ${ex.length} תרגילים ו־${pl.length} תוכניות`);
+  const key=x=>String(x||'').trim().toLowerCase(),byName={};Object.values(S.ex).forEach(e=>{byName['he:'+key(e.name)]=e;if(e.nameEn)byName['en:'+key(e.nameEn)]=e});
+  let added=0,merged=0;
+  ex.forEach(e=>{if(!(e&&e.id&&e.name))return;const old=S.ex[e.id]||byName['he:'+key(e.name)]||(e.nameEn&&byName['en:'+key(e.nameEn)]);
+    if(old&&old.id!==e.id){const m={...old};let ch=0;for(const f of ['nameEn','steps','equip','video','notes'])if(!m[f]&&e[f]){m[f]=e[f];ch=1}if(ch){saveEx(m);merged++}return}
+    saveEx({...e});added++});
+  pl.forEach(p=>{if(p&&p.id)savePlan(norm(p),true)});
+  closeSheet();renderAll();toast(`נוספו ${added} תרגילים${merged?`, ${merged} קיימים הושלמו`:''}${pl.length?` ו־${pl.length} תוכניות`:''}`);
 }
 function accountSheet(){
   if(!isCoach())return openSheet(`<div class="ph"><h2>${esc(me?.name||'החשבון שלי')}<small>${esc(user?.email)}</small></h2>${X}</div>
