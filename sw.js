@@ -1,5 +1,5 @@
 // כשמשנים קבצים באפליקציה – מעלים את המספר כדי שהטלפון יקבל את הגרסה החדשה
-const CACHE = 'grit-v7';
+const CACHE = 'grit-v8';
 const SHELL = ['./', 'index.html', 'config.js', 'supabase.js', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

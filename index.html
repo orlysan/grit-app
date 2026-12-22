@@ -396,11 +396,11 @@ function importData(text){
   let j;try{j=JSON.parse(text)}catch{return toast('הטקסט אינו קובץ גיבוי תקין')}
   const ex=Array.isArray(j.exercises)?j.exercises:[],pl=Array.isArray(j.plans)?j.plans:[];
   const key=x=>String(x||'').trim().toLowerCase(),byName={};Object.values(S.ex).forEach(e=>{byName['he:'+key(e.name)]=e;if(e.nameEn)byName['en:'+key(e.nameEn)]=e});
-  let added=0,merged=0;
+  let added=0,merged=0;const remap={};
   ex.forEach(e=>{if(!(e&&e.id&&e.name))return;const old=S.ex[e.id]||byName['he:'+key(e.name)]||(e.nameEn&&byName['en:'+key(e.nameEn)]);
-    if(old&&old.id!==e.id){const m={...old};let ch=0;for(const f of ['nameEn','steps','equip','video','notes'])if(!m[f]&&e[f]){m[f]=e[f];ch=1}if(ch){saveEx(m);merged++}return}
+    if(old){if(old.id!==e.id)remap[e.id]=old.id;const m={...old};let ch=0;for(const f of ['nameEn','steps','equip','video','notes'])if(!m[f]&&e[f]){m[f]=e[f];ch=1}if(ch){saveEx(m);merged++}return}
     saveEx({...e});added++});
-  pl.forEach(p=>{if(p&&p.id)savePlan(norm(p),true)});
+  pl.forEach(p=>{if(!(p&&p.id))return;const n=norm(p);n.days.forEach(d=>d.blocks.forEach(bl=>bl.items.forEach(it=>{if(remap[it.ex])it.ex=remap[it.ex]})));if(S.plans[n.id])n.assignees=S.plans[n.id].assignees||[];savePlan(n,true)});
   closeSheet();renderAll();toast(`נוספו ${added} תרגילים${merged?`, ${merged} קיימים הושלמו`:''}${pl.length?` ו־${pl.length} תוכניות`:''}`);
 }
 function accountSheet(){
